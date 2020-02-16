@@ -1,4 +1,4 @@
-## coc-explorer, Vista.vim and undotree:
+## coc-explorer, vista.vim and undotree:
 
 ```vim
 call sidebar#register({
