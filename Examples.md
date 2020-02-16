@@ -1,6 +1,11 @@
 ## coc-explorer, vista.vim and undotree:
 
 ```vim
+let g:vista_sidebar_position = 'vertical topleft'
+let g:vista_sidebar_width = 40
+let g:undotree_SetFocusWhenToggle = 1
+let g:undotree_SplitWidth = 40
+
 call sidebar#register({
   \ 'name': 'coc-explorer',
   \ 'position': 'left',
