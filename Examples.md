@@ -6,29 +6,26 @@ let g:vista_sidebar_width = 40
 let g:undotree_SetFocusWhenToggle = 1
 let g:undotree_SplitWidth = 40
 
-call sidebar#register({
-  \ 'name': 'coc-explorer',
-  \ 'position': 'left',
-  \ 'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
-  \ 'open': 'CocCommand explorer --no-toggle',
-  \ 'close': 'CocCommand explorer --toggle'
-  \})
-
-call sidebar#register({
-  \ 'name': 'vista',
-  \ 'position': 'left',
-  \ 'check_nr': {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
-  \ 'open': 'Vista',
-  \ 'close': 'Vista!'
-  \ })
-
-call sidebar#register({
-  \ 'name': 'undotree',
-  \ 'position': 'left',
-  \ 'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
-  \ 'open': 'UndotreeShow',
-  \ 'close': 'UndotreeHide'
-  \ })
+let g:sidebars = {
+  \ 'coc-explorer': {
+  \     'position': 'left',
+  \     'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
+  \     'open': 'CocCommand explorer --no-toggle',
+  \     'close': 'CocCommand explorer --toggle'
+  \ },
+  \ 'vista': {
+  \     'position': 'left',
+  \     'check_nr': {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
+  \     'open': 'Vista',
+  \     'close': 'Vista!'
+  \ },
+  \ 'undotree': {
+  \     'position': 'left',
+  \     'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
+  \     'open': 'UndotreeShow',
+  \     'close': 'UndotreeHide'
+  \ }
+  \ }
 
 noremap <silent> <M-1> :call sidebar#toggle('coc-explorer')<CR>
 noremap <silent> <M-2> :call sidebar#toggle('vista')<CR>
@@ -58,19 +55,21 @@ function! s:setup_quickfix_window(minheight, maxheight)
   nnoremap <silent> <buffer> q <C-w>q
 endfunction
 
-call sidebar#register({
-  \ 'name': 'quickfix',
-  \ 'position': 'bottom',
-  \ 'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
-  \ 'open': 'copen',
-  \ 'close': 'cclose'
-  \ })
+let g:sidebars = {
+  \ 'quickfix': {
+  \     'position': 'bottom',
+  \     'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
+  \     'open': 'copen',
+  \     'close': 'cclose'
+  \ },
+  \ 'loclist': {
+  \     'position': 'bottom',
+  \     'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
+  \     'open': 'lopen',
+  \     'close': 'lclose'
+  \ }
+  \ }
 
-call sidebar#register({
-  \ 'name': 'loclist',
-  \ 'position': 'bottom',
-  \ 'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
-  \ 'open': 'lopen',
-  \ 'close': 'lclose'
-  \ })
+noremap <silent> <M-6> :call sidebar#toggle('quickfix')<CR>
+noremap <silent> <M-7> :call sidebar#toggle('loclist')<CR>
 ```
