@@ -32,7 +32,7 @@ noremap <silent> <M-2> :call sidebar#toggle('vista')<CR>
 noremap <silent> <M-3> :call sidebar#toggle('undotree')<CR>
 ```
 
-## quickfix and loclist:
+## quickfix, loclist and vim-terminal-help:
 
 ```vim
 autocmd FileType qf call s:setup_quickfix_window(1, 15)
@@ -67,9 +67,25 @@ let g:sidebars = {
   \     'check_win': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
   \     'open': 'lopen',
   \     'close': 'lclose'
+  \ },
+  \ 'terminal': {
+  \     'position': 'bottom',
+  \     'check_win': {nr -> exists('t:__terminal_bid__') ? nr == bufwinnr(t:__terminal_bid__) : 0},
+  \     'open': 'call TerminalOpen()',
+  \     'close': 'call TerminalClose()'
   \ }
   \ }
 
 noremap <silent> <M-6> :call sidebar#toggle('quickfix')<CR>
 noremap <silent> <M-7> :call sidebar#toggle('loclist')<CR>
+noremap <silent> <M-=> :call sidebar#toggle('terminal')<CR>
+if has('nvim')
+    tnoremap <silent> <M-6> <C-\><C-n>:call sidebar#toggle('quickfix')<CR>
+    tnoremap <silent> <M-7> <C-\><C-n>:call sidebar#toggle('loclist')<CR>
+    tnoremap <silent> <M-=> <C-\><C-n>:call sidebar#toggle('terminal')<CR>
+else
+    tnoremap <silent> <M-6> <C-_>:call sidebar#toggle('quickfix')<CR>
+    tnoremap <silent> <M-7> <C-_>:call sidebar#toggle('loclist')<CR>
+    tnoremap <silent> <M-=> <C-_>:call sidebar#toggle('terminal')<CR>
+endif
 ```
