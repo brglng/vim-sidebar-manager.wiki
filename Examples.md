@@ -37,10 +37,10 @@ noremap <silent> <M-3> :call sidebar#toggle('undotree')<CR>
 ```vim
 autocmd FileType qf call s:setup_quickfix_window()
 function! s:setup_quickfix_window()
-  wincmd J
-  10wincmd _
-  setlocal wrap foldcolumn=0 colorcolumn= signcolumn=no cursorline
-  nnoremap <silent> <buffer> q <C-w>q
+    wincmd J
+    10wincmd _
+    setlocal wrap foldcolumn=0 colorcolumn= signcolumn=no cursorline
+    nnoremap <silent> <buffer> q <C-w>q
 endfunction
 
 let g:sidebars = {
