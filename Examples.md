@@ -9,19 +9,19 @@ let g:undotree_SplitWidth = 40
 let g:sidebars = {
   \ 'coc-explorer': {
   \     'position': 'left',
-  \     'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
   \     'open': 'CocCommand explorer --no-toggle',
   \     'close': 'CocCommand explorer --toggle'
   \ },
   \ 'vista': {
   \     'position': 'left',
-  \     'check_nr': {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
+  \     'check_win': {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
   \     'open': 'Vista',
   \     'close': 'Vista!'
   \ },
   \ 'undotree': {
   \     'position': 'left',
-  \     'check_nr': {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
   \     'open': 'UndotreeShow',
   \     'close': 'UndotreeHide'
   \ }
@@ -58,13 +58,13 @@ endfunction
 let g:sidebars = {
   \ 'quickfix': {
   \     'position': 'bottom',
-  \     'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
   \     'open': 'copen',
   \     'close': 'cclose'
   \ },
   \ 'loclist': {
   \     'position': 'bottom',
-  \     'check_nr': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
   \     'open': 'lopen',
   \     'close': 'lclose'
   \ }
