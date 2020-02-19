@@ -46,19 +46,19 @@ endfunction
 let g:sidebars = {
   \ 'quickfix': {
   \     'position': 'bottom',
-  \     'check_win': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'qf' && !getwininfo(win_getid(nr))[0]['loclist']},
   \     'open': 'copen',
   \     'close': 'cclose'
   \ },
   \ 'loclist': {
   \     'position': 'bottom',
-  \     'check_win': {nr -> getwinvar(nr, '&filetype') =~ 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
+  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'qf' && getwininfo(win_getid(nr))[0]['loclist']},
   \     'open': 'lopen',
   \     'close': 'lclose'
   \ },
   \ 'terminal': {
   \     'position': 'bottom',
-  \     'check_win': {nr -> exists('t:__terminal_bid__') ? nr == bufwinnr(t:__terminal_bid__) : 0},
+  \     'get_win': {-> exists('t:__terminal_bid__') ? bufwinnr(t:__terminal_bid__) : 0},
   \     'open': 'call TerminalOpen()',
   \     'close': 'call TerminalClose()'
   \ }
