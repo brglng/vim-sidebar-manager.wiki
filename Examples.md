@@ -1,5 +1,9 @@
 ## coc-explorer, vista.vim and undotree:
 
+coc-explorer: https://github.com/weirongxu/coc-explorer
+Vista.vim: https://github.com/liuchengxu/vista.vim
+Undotree: https://github.com/mbbill/undotree
+
 ```vim
 let g:vista_sidebar_position = 'vertical topleft'
 let g:vista_sidebar_width = 40
@@ -33,6 +37,8 @@ noremap <silent> <M-3> :call sidebar#toggle('undotree')<CR>
 ```
 
 ## quickfix, loclist and vim-terminal-help:
+
+vim-terminal-help: https://github.com/skywind3000/vim-terminal-help
 
 ```vim
 autocmd FileType qf call s:setup_quickfix_window()
