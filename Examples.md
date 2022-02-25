@@ -1,7 +1,9 @@
 ## coc-explorer, vista.vim and undotree:
 
 coc-explorer: https://github.com/weirongxu/coc-explorer
+
 Vista.vim: https://github.com/liuchengxu/vista.vim
+
 Undotree: https://github.com/mbbill/undotree
 
 ```vim
@@ -64,7 +66,7 @@ let g:sidebars = {
   \ },
   \ 'terminal': {
   \     'position': 'bottom',
-  \     'get_win': {-> exists('t:__terminal_bid__') ? bufwinnr(t:__terminal_bid__) : 0},
+  \     'check_win': {-> exists('t:__terminal_bid__') ? bufwinnr(t:__terminal_bid__) : 0},
   \     'open': 'call TerminalOpen()',
   \     'close': 'call TerminalClose()'
   \ }
