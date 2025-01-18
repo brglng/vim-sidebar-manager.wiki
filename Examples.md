@@ -20,6 +20,18 @@ let g:sidebar.loclist = #{
 \ }
 ```
 
+## Help Window
+
+```vim
+let g:sidebar.help = #{
+\   position: 'right',
+\   filter: {nr -> getwinvar(nr, '&buftype') ==# 'help'},
+\   open: function("sidebar#open_last_help", ['botright vertical']),
+\   close: 'helpclose',
+\   width: 0.4
+\ }
+```
+
 ## [ToggleTerm](https://github.com/akinsho/toggleterm.nvim)
 
 ```vim
@@ -145,6 +157,16 @@ let g:sidebar.trouble_todo = #{
 \   filter: {nr -> getwinvar(nr, '&filetype') ==# 'trouble' && getwinvar(nr, 'trouble')['mode'] ==# 'todo'},
 \   open: 'Trouble todo',
 \   close: 'lua require("trouble").close()'
+\ }
+```
+
+## [nvim-spectre](https://github.com/nvim-pack/nvim-spectre)
+
+```vim
+let g:sidebar.spectre = #{
+\   position: 'bottom',
+\   filter: {nr -> getwinvar(nr, '&filetype') ==# 'spectre_panel'},
+\   open: 'Spectre'
 \ }
 ```
 
