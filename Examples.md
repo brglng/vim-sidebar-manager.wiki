@@ -1,41 +1,42 @@
-## coc-explorer, vista.vim and undotree:
+## [coc-explorer](https://github.com/weirongxu/coc-explorer)
 
-coc-explorer: https://github.com/weirongxu/coc-explorer
+```vim
+let g:sidebar.coc_explorer = #{
+\   position: 'left',
+\   filter: {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
+\   open: 'CocCommand explorer --no-toggle',
+\   close: 'CocCommand explorer --toggle'
+\ }
+```
 
-Vista.vim: https://github.com/liuchengxu/vista.vim
-
-Undotree: https://github.com/mbbill/undotree
+## [vista.vim](https://github.com/liuchengxu/vista.vim)
 
 ```vim
 let g:vista_sidebar_position = 'vertical topleft'
 let g:vista_sidebar_width = 40
+
+let g:sidebar.vista = #{
+\   position: 'left',
+\   filter: {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
+\   open: 'Vista',
+\   close: 'Vista!'
+\ }
+```
+
+## [Undotree](https://github.com/mbbill/undotree)
+
+At left side:
+
+```vim
 let g:undotree_SetFocusWhenToggle = 1
 let g:undotree_SplitWidth = 40
 
-let g:sidebars = {
-  \ 'coc-explorer': {
-  \     'position': 'left',
-  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'coc-explorer'},
-  \     'open': 'CocCommand explorer --no-toggle',
-  \     'close': 'CocCommand explorer --toggle'
-  \ },
-  \ 'vista': {
-  \     'position': 'left',
-  \     'check_win': {nr -> bufname(winbufnr(nr)) =~ '__vista__'},
-  \     'open': 'Vista',
-  \     'close': 'Vista!'
-  \ },
-  \ 'undotree': {
-  \     'position': 'left',
-  \     'check_win': {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
-  \     'open': 'UndotreeShow',
-  \     'close': 'UndotreeHide'
-  \ }
-  \ }
-
-noremap <silent> <M-1> :call sidebar#toggle('coc-explorer')<CR>
-noremap <silent> <M-2> :call sidebar#toggle('vista')<CR>
-noremap <silent> <M-3> :call sidebar#toggle('undotree')<CR>
+let g:sidebar.undotree = #{
+\   position: 'left',
+\   filter: {nr -> getwinvar(nr, '&filetype') ==# 'undotree'},
+\   open': 'UndotreeShow',
+\   close: 'UndotreeHide'
+\ }
 ```
 
 ## quickfix, loclist and vim-terminal-help:
