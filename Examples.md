@@ -32,7 +32,7 @@ let g:sidebar.help = #{
 \ }
 ```
 
-## [ToggleTerm](https://github.com/akinsho/toggleterm.nvim)
+## [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim)
 
 ```vim
 let g:sidebar.toggleterm = #{
