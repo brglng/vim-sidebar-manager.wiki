@@ -75,9 +75,11 @@ let g:sidebar.loclist = #{
 
 ## [ToggleTerm](https://github.com/akinsho/toggleterm.nvim)
 
+```vim
 let g:sidebar.toggleterm = #{
 \   position: 'bottom',
 \   filter: {nr -> getwinvar(nr, '&filetype') ==# 'toggleterm'},
 \   open: 'ToggleTerm',
 \   close: 'ToggleTerm'
 \ }
+```
